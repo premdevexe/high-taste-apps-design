@@ -1,13 +1,15 @@
-# 🎨 High-Taste Apps Design Skill
+# 🎨 Design Master
 
 > Teach your AI agent to design like the apps people screenshot. 15 real design systems, one drop-in skill.
+>
+> Curated by Prem Effects (Prem).
 
 Palettes, fonts, and Welcome / Paywall / Home patterns from **Finch, corner, Character AI, Blank Spaces, Bump, MyDooors, stoic., Suno, Catzy, Amble, Duolingo, Wise, ElevenLabs, Opal and Jupiter**. Your agent stops making generic blue-and-grey UIs and starts making things with taste.
 
 ## ✨ What's inside
 
 ```
-high-taste-apps-design/
+design-master/
 ├── SKILL.md              # the skill: when to use, principles, anti-patterns, checklist
 └── references/
     └── apps.md           # 15 app cards: palette, fonts, screen patterns
@@ -25,13 +27,15 @@ Works with any agent that reads the `SKILL.md` convention.
 **Claude Code**
 ```bash
 git clone https://github.com/premdevexe/high-taste-apps-design.git
-cp -r high-taste-apps-design/high-taste-apps-design ~/.claude/skills/
+mkdir -p ~/.claude/skills/design-master
+cp -r high-taste-apps-design/design-master/. ~/.claude/skills/design-master/
 ```
 
 **Project-level (Claude Code, Antigravity, others)**
 ```bash
 mkdir -p .claude/skills   # or your agent's skills folder, e.g. .agent/skills
-cp -r high-taste-apps-design/high-taste-apps-design .claude/skills/
+mkdir -p .claude/skills/design-master
+cp -r high-taste-apps-design/design-master/. .claude/skills/design-master/
 ```
 
 **Anything else**: paste the contents of `SKILL.md` and `references/apps.md` into your agent's system prompt or project instructions.
@@ -40,7 +44,7 @@ cp -r high-taste-apps-design/high-taste-apps-design .claude/skills/
 
 Just ask:
 
-- "Design a habit tracker welcome screen. Use the high-taste-apps-design skill."
+- "Design a habit tracker welcome screen. Use the Design Master skill."
 - "Make my paywall feel like Opal."
 - "Pick a palette and fonts for a calm journaling app."
 - "Give me Home screen options in the style of Wise and Jupiter."

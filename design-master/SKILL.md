@@ -1,13 +1,13 @@
 ---
-name: high-taste-apps-design
+name: design-master
 description: Design-system reference distilled from 15 high-taste mobile apps (Finch, corner, Character AI, Blank Spaces, Bump, MyDooors, stoic., Suno, Catzy, Amble, Duolingo, Wise, ElevenLabs, Opal, Jupiter). Use when designing or building a mobile app UI (welcome, paywall, home screens), choosing a color palette, font pairing, app icon or tone, or when the user says "make it feel like <app>", "high taste", or "clone the vibe of".
 ---
 
-# High-Taste Apps Design
+# Design Master
 
 A pocket library of design systems from apps that look and feel great. Each entry gives you the palette, type, and the Welcome / Paywall / Home pattern. Use it to pick a direction, then build in your own product's voice.
 
-Source: "DESIGN.md of 20 high taste apps" by jaimintf (Threads), screens from the Appllama design library. See README for credit.
+Source: Inspired by the "DESIGN.md of 20 high taste apps" post by @jaimintf on Threads; app screens from Appllama. See README for credit.
 
 ## How to use this skill
 
