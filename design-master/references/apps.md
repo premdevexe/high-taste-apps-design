@@ -2,6 +2,35 @@
 
 Each card matches one source image: Welcome, Paywall (or a middle screen), Home, then five swatches, the font, and the app icon. Hex values are sampled from the swatches and are approximate.
 
+## How to read a card with Ink & Signal
+
+These are reference points, not templates. A card gives you a **mood** and a **mechanic**; the tokens come from `system.md`, not from the swatch dots.
+
+- **Mode** says which of Carbon, Paper or Chalk the app actually lives in. Borrow the mood, then build in your own mode.
+- **Steal this** is the one thing worth copying at the structural level: how a paywall explains the trial, how home holds a single object, how a welcome screen earns the tap.
+- A palette in a card is evidence of a mood, not a palette to paste. If you want "calm like stoic.", you are choosing Paper plus a periwinkle signal and a wide margin, not four hex values.
+- Ignore the shapes that belong to the app's own era: rounded 20px cards, blurred gradient headers, mascot-led onboarding. The structure grammar in `system.md` overrides them.
+
+| # | App | Mode | Steal this |
+|---|---|---|---|
+| 1 | Finch | Chalk | The pet as the home screen's one object; a trial timeline that names days |
+| 2 | corner | Paper | Lowercase voice; a floating glass bar is the one thing here not to copy |
+| 3 | Character AI | Carbon | A full-bleed image as the whole welcome screen, buttons as quiet pills |
+| 4 | Blank Spaces | Carbon | Text-only lists and outlined widgets on pure black; the calm of no imagery |
+| 5 | Bump | Carbon | One saturated colour doing all the work; a glossy press state |
+| 6 | MyDooors | Chalk | Hand-drawn illustration as the personality, held to one per screen |
+| 7 | stoic. | Paper | The single line drawing and the "good evening." greeting; one icon disc per row |
+| 8 | Suno | Carbon | A serif display over a dark feed; the collage as a texture, not a hero |
+| 9 | Catzy | Chalk | Before/after as a two-column comparison instead of a feature list |
+| 10 | Amble | Paper | A number as the entire home screen, with the week strip under it |
+| 11 | Duolingo | Paper | The 3D bottom edge on the primary button, and one path instead of a menu |
+| 12 | Wise | Paper | Ultra-bold condensed uppercase headlines against huge numbers |
+| 13 | ElevenLabs | Paper | A bottom sheet that holds the offer, so the page never leaves the task |
+| 14 | Opal | Carbon | A poetic one-liner as the welcome copy, and a single glowing object as home |
+| 15 | Jupiter | Carbon | An aurora header as the only gradient on the screen, and round action buttons |
+
+Two of these are in the same mode as each other; three is the maximum you should borrow from. Name the two you used and what you took.
+
 ## 1. Finch (self-care pet)
 - Palette: green #4CB050, amber #F5A623, deep teal #0E748B, white #FFFFFF, charcoal #303030. Backdrop soft sky blue #D7EDF8.
 - Font: Rubik.
