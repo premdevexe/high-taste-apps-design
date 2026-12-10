@@ -22,7 +22,7 @@ design-master/
 - 🎯 **One signal colour** per product, from a set of five that work on every mode.
 - 📐 **Tokens, not vibes**: colour, type, spacing, radius, motion, written as CSS custom properties and Dart constants.
 - 🧩 **Component specs**: button family, field, list row, card, section rule, status chip, tab bar, sheet, empty state, toast.
-- 🖨️ **A distinct look**: 1px rules, 4px corners, hard offset shadows, mono micro-labels, left-aligned type. Not glass, not gradients, not rounded cards everywhere.
+- 🖨️ **A distinct look**: 1px rules, capsule buttons on a white base, 4px corners everywhere else, hard offset shadows, mono micro-labels, left-aligned type. Not glass, not gradients, not rounded cards everywhere.
 - 🚫 **Anti-patterns**: the specific tells that make a UI look generated, so the agent can avoid them by name.
 - 📱 **Flutter-ready**: `ThemeData` that strips Material's shadows, ripples and pills, plus a `StampedButton` widget.
 

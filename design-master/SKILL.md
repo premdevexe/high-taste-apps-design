@@ -30,7 +30,7 @@ Files:
 These hold in every project and every mode. They are what makes the work recognisable.
 
 - **Rules, not shadows.** Separation is a 1px rule (`--rule`) or a filled block. A blurred drop shadow is a mistake, not a style. Depth is a hard offset or an inversion.
-- **Square-ish.** `--r:4px` for controls, `8px` for containers, `0` for full-bleed blocks. No pills, no 20px corners, no stadium buttons.
+- **Rounded buttons, square everything else.** Buttons are capsules: `--r-btn:999px`, a white base, an ink label, a 1px ink rule. Inputs and chips keep `--r:4px`, containers `8px`, full-bleed blocks `0`. No 20px corners, and no pill on anything that is not a button.
 - **Left-aligned.** Headlines, labels and body copy start at the same left edge. Centred layouts are reserved for a single empty state.
 - **One focal point per screen.** A number, a name, an object, a photo. Everything else is quieter than it.
 - **The label-and-rule device.** A mono uppercase label with a hairline that fills the remaining width. It is the system's signature; use it for every section break.

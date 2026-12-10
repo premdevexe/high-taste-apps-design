@@ -2,7 +2,7 @@
 
 The same system in Dart. Read `system.md` first: the values here are its tokens.
 
-Flutter's Material defaults are the opposite of this system on purpose: elevated cards, pill buttons, ripple splashes, 48px paddings, Roboto. Every one has to be turned off explicitly, which is what this file does.
+Flutter's Material defaults are the opposite of this system on purpose: elevated cards, ripple splashes, 48px paddings, Roboto. Every one has to be turned off explicitly, which is what this file does. The button's capsule shape is the one thing it shares with Material; the white base, the 1px ink rule and the hard offset are what make it this system's button.
 
 ## 1. Tokens
 
@@ -38,7 +38,12 @@ class InkTokens extends ThemeExtension<InkTokens> {
   final Color signalInk; // text that sits on the signal
 
   // geometry
-  static const double r = 4;
+  static const double r = 4;      // inputs, chips
+  static const double rBtn = 999; // buttons: capsule
+
+  // the button's own pair: it does not flip with the theme
+  static const Color btnBase = Color(0xFFFFFFFF);
+  static const Color btnInk = Color(0xFF000000);
   static const double r2 = 8;
   static const double stamp = 3;
   static const double pad = 20;
@@ -225,9 +230,9 @@ class _StampedButtonState extends State<StampedButton> {
 
     final (bg, fg, border, shadow) = switch (widget.variant) {
       StampedVariant.primary => (t.signal, t.signalInk, t.ink, t.ink),
-      StampedVariant.ink => (t.ink, t.paper, t.ink, t.ink),
+      StampedVariant.ink => (InkTokens.btnInk, InkTokens.btnBase, t.ink, t.ink),
       StampedVariant.ghost => (const Color(0x00000000), t.ink, t.rule2, const Color(0x00000000)),
-      StampedVariant.secondary => (t.paper, t.ink, t.ink, t.ink),
+      StampedVariant.secondary => (InkTokens.btnBase, InkTokens.btnInk, InkTokens.btnInk, t.ink),
     };
 
     return Semantics(
@@ -257,7 +262,7 @@ class _StampedButtonState extends State<StampedButton> {
           ),
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(InkTokens.r),
+            borderRadius: BorderRadius.circular(InkTokens.rBtn),
             border: Border.all(color: border, width: 1),
             boxShadow: stamp == 0
                 ? null
@@ -415,7 +420,7 @@ Two shared rules:
 ## 7. Pitfalls in this system
 
 - `Card` with default theme shows a shadow: set `elevation: 0` and a border, or do not use `Card` at all.
-- `ElevatedButton` and `FilledButton` bring elevation, ripple and a pill radius. Use `StampedButton` instead of restyling them.
+- `ElevatedButton` and `FilledButton` bring elevation and ripple. Use `StampedButton` instead of restyling them.
 - `ListTile` has a 56px default height and its own padding; build rows with `InkRow`.
 - `Divider` adds space. Use `Border(bottom:)` on the row container for a true hairline.
 - `TextField` with `filled: true` and no `border` shows Material's underline. Set all four `OutlineInputBorder` states.

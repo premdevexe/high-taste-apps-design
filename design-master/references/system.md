@@ -26,7 +26,10 @@ Paste this once, at the root. Switching a mode is one attribute: `data-mode="car
   --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 
   /* geometry */
-  --r:4px;                    /* controls */
+  --r:4px;                    /* inputs, chips, small controls */
+  --r-btn:999px;              /* buttons: capsule */
+  --btn-base:#ffffff;         /* the button's own pair; it does not flip with the theme */
+  --btn-ink:#000000;
   --r-2:8px;                  /* containers, sheets */
   --stamp:3px;                /* hard offset depth */
   --pad:20px;                 /* screen side padding */
@@ -112,14 +115,14 @@ The rule fills whatever space is left, so the same device works at any width. Us
 
 ### Button
 
-The full family lives in the button skill: base, four variants, four sizes, five states, twelve interactions. The shape is fixed: `1px solid var(--ink)`, `--r:4px`, `3px 3px 0 0 var(--ink)` hard offset, 44px minimum.
+The full family lives in the button skill: base, four variants, four sizes, five states, twelve interactions. The shape is fixed: a white capsule (`--btn-base`), `1px solid var(--btn-ink)`, `--r-btn:999px`, `3px 3px 0 0 var(--ink)` hard offset, 44px minimum. The button is the one control with a rounded side; everything else stays square. Its white base and ink label are the same in light and dark, so the page flips and the button does not.
 
 ```css
 .btn{
   position:relative; display:inline-flex; align-items:center; justify-content:center; gap:.5em;
   min-height:44px; padding:0 18px;
-  border:1px solid var(--ink); border-radius:var(--r);
-  font:600 14px/1 var(--font-ui); color:var(--ink); background:var(--paper);
+  border:1px solid var(--btn-ink); border-radius:var(--r-btn);
+  font:600 14px/1 var(--font-ui); color:var(--btn-ink); background:var(--btn-base);
   box-shadow:3px 3px 0 0 var(--ink);
   cursor:pointer; overflow:hidden; -webkit-tap-highlight-color:transparent;
   transition:transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),
@@ -128,13 +131,13 @@ The full family lives in the button skill: base, four variants, four sizes, five
 .btn:active{transform:translate(3px,3px); box-shadow:0 0 0 0 var(--ink)}
 .btn:focus-visible{outline:2px solid var(--signal); outline-offset:2px}
 .btn--primary{background:var(--signal); color:var(--signal-ink)}
-.btn--ink{background:var(--ink); color:var(--paper)}      /* the irreversible action only */
-.btn--ghost{background:transparent; border-color:var(--rule-2); box-shadow:none}
+.btn--ink{background:var(--btn-ink); color:var(--btn-base); border-color:var(--ink)}  /* the irreversible action only */
+.btn--ghost{background:transparent; color:var(--ink); border-color:var(--rule-2); box-shadow:none}
 .btn--ghost:hover{background:var(--wash)}
 .btn[disabled]{opacity:.38; box-shadow:none; transform:none}
 ```
 
-One primary per screen. `--ink` fill is reserved for the one action you cannot undo, so a screen with Delete has no other filled-ink control.
+One primary per screen. The filled-ink variant is reserved for the one action you cannot undo, so a screen with Delete has no other filled-ink control. In dark mode that black capsule takes a 1px `var(--ink)` edge so it does not vanish into the page.
 
 ### Field
 
