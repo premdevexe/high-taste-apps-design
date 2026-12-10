@@ -10,7 +10,8 @@ Paste this once, at the root. Switching a mode is one attribute: `data-mode="car
 :root{
   /* mode: paper (default) */
   --paper:#ffffff;
-  --paper-2:#f5f3ef;          /* raised surface, wash, hover */
+  --paper-2:#f5f3ef;          /* raised surface */
+  --wash:#ececec;             /* hover wash, progress fill: one step off the paper */
   --ink:#000000;              /* foreground, rules that must read, strongest fill */
   --ink-soft:#333333;         /* body copy */
   --ink-mute:#6b6b6b;         /* meta, labels, disabled */
@@ -39,12 +40,12 @@ Paste this once, at the root. Switching a mode is one attribute: `data-mode="car
   --ease-roll:cubic-bezier(.6,0,.2,1);
 }
 [data-mode="carbon"]{
-  --paper:#000000; --paper-2:#0b0b0b;
+  --paper:#000000; --paper-2:#0b0b0b; --wash:#1c1c1c;
   --ink:#ffffff; --ink-soft:#d6d6d6; --ink-mute:#8f8f8f;
   --rule:rgba(255,255,255,.16); --rule-2:rgba(255,255,255,.42);
 }
 [data-mode="chalk"]{
-  --paper:#f7f5f1; --paper-2:#efece5;
+  --paper:#f7f5f1; --paper-2:#efece5; --wash:#e7e3da;
   --ink:#14110e; --ink-soft:#3a352f; --ink-mute:#6f685e;
   --rule:rgba(20,17,14,.16); --rule-2:rgba(20,17,14,.36);
 }
@@ -129,6 +130,7 @@ The full family lives in the button skill: base, four variants, four sizes, five
 .btn--primary{background:var(--signal); color:var(--signal-ink)}
 .btn--ink{background:var(--ink); color:var(--paper)}      /* the irreversible action only */
 .btn--ghost{background:transparent; border-color:var(--rule-2); box-shadow:none}
+.btn--ghost:hover{background:var(--wash)}
 .btn[disabled]{opacity:.38; box-shadow:none; transform:none}
 ```
 
